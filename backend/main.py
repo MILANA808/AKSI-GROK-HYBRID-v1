@@ -7,10 +7,12 @@ load_dotenv()
 
 app = FastAPI(title="AKSI × Grok Hybrid")
 
+CORS_ORIGINS = [x.strip() for x in os.getenv("AKSI_CORS_ORIGINS", "http://localhost:3000,http://localhost:5173").split(",") if x.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
