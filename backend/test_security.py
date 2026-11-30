@@ -13,3 +13,17 @@ def test_cors_is_allowlisted_without_credentials():
 def test_health_endpoint_remains_available():
     response = TestClient(app).get("/health")
     assert response.status_code == 200
+
+
+def test_health_does_not_claim_fabricated_resonance_or_ai_capability():
+    response = TestClient(app).get("/health")
+    payload = response.json()
+    assert payload["status"] == "healthy"
+    assert payload["chat_enabled"] is False
+    assert "resonance_level" not in payload
+
+
+def test_root_identifies_this_as_a_prototype():
+    payload = TestClient(app).get("/").json()
+    assert payload["status"] == "prototype"
+    assert payload["chat_enabled"] is False
