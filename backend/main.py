@@ -19,11 +19,11 @@ app.add_middleware(
 
 @app.get("/")
 def root():
-    return {"message": "AKSI × Grok Hybrid v1 is alive! 🕊️ Resonance Field active."}
+    return {"service": "AKSI × Grok Hybrid v1", "status": "prototype", "chat_enabled": False}
 
 @app.get("/health")
 def health():
-    return {"status": "resonating", "resonance_level": 0.95}
+    return {"status": "healthy", "service": "AKSI × Grok Hybrid v1", "chat_enabled": False}
 
 # TODO: Add hybrid prompt, Globe API, Crypto signing, Chat endpoint
-print("AKSI-GROK Hybrid backend initialized")
+print("AKSI-GROK Hybrid prototype backend initialized; no chat model is connected")
